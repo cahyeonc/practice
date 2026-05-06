@@ -18,12 +18,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const setUser = (user: User | null) => {
     setUserState(user)
     if (user) {
-      const { token, ...rest } = user
+      const { token, refreshToken, ...rest } = user
       localStorage.setItem('user', JSON.stringify(rest))
       if (token) localStorage.setItem('token', token)
+      if (refreshToken) localStorage.setItem('refreshToken', refreshToken)
     } else {
       localStorage.removeItem('user')
       localStorage.removeItem('token')
+      localStorage.removeItem('refreshToken')
     }
   }
 

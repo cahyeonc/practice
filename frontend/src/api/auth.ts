@@ -16,3 +16,10 @@ export const login = async (body: LoginRequest): Promise<User> => {
   const { data } = await api.post<ApiResponse<User>>('/auth/login', body)
   return data.data
 }
+
+export const logout = async (): Promise<void> => {
+  const refreshToken = localStorage.getItem('refreshToken')
+  if (refreshToken) {
+    await api.post('/auth/logout', { refreshToken }).catch(() => {})
+  }
+}

@@ -27,6 +27,7 @@ public class UserService {
     private final FollowRepository followRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtUtil jwtUtil;
+    private final RefreshTokenService refreshTokenService;
 
     @Transactional
     public UserResponse register(RegisterRequest request) {
@@ -46,6 +47,7 @@ public class UserService {
         return new UserResponse(userRepository.save(user));
     }
 
+    @Transactional
     public UserResponse login(LoginRequest request) {
         User user = userRepository.findByEmail(request.getEmail())
                 .orElseThrow(() -> new CustomException(ErrorCode.USER_NOT_FOUND));
@@ -54,7 +56,9 @@ public class UserService {
             throw new CustomException(ErrorCode.INVALID_PASSWORD);
         }
 
-        return new UserResponse(user, jwtUtil.generateToken(user));
+        String accessToken = jwtUtil.generateToken(user);
+        String refreshToken = refreshTokenService.create(user).getToken();
+        return new UserResponse(user, accessToken, refreshToken);
     }
 
     public ProfileResponse getProfile(String username, Long myId) {

@@ -16,4 +16,5 @@ export interface User {
   profileImage?: string
   bio?: string
   token?: string
+  refreshToken?: string
 }

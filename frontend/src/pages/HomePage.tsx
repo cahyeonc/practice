@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getAllPosts } from '../api/post'
 import { getUnreadCount } from '../api/notification'
+import { logout as logoutApi } from '../api/auth'
 import { useAuth } from '../context/AuthContext'
 import PostCard from '../components/post/PostCard'
 import type { Post } from '../types/post'
@@ -46,7 +47,7 @@ export default function HomePage() {
             )}
           </Link>
           <Link to={`/profile/${user?.username}`} className={styles.navBtn}>{user?.username}</Link>
-          <span className={styles.navBtn} onClick={logout} style={{ cursor: 'pointer' }}>로그아웃</span>
+          <span className={styles.navBtn} onClick={() => logoutApi().then(logout)} style={{ cursor: 'pointer' }}>로그아웃</span>
         </div>
       </header>
 
