@@ -1,0 +1,309 @@
+.page {
+  min-height: 100vh;
+  background: #fafafa;
+  max-width: 935px;
+  margin: 0 auto;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  color: #737373;
+}
+
+/* ── Top bar ── */
+.topBar {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  border-bottom: 1px solid #dbdbdb;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  z-index: 10;
+}
+
+.backBtn {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: #262626;
+  padding: 4px 8px;
+}
+
+.topUsername {
+  font-size: 16px;
+  font-weight: 700;
+  color: #262626;
+}
+
+/* ── Profile section ── */
+.profileSection {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+  padding: 28px 24px 24px;
+}
+
+.avatarLarge {
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.avatarLarge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profileInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.usernameRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.username {
+  font-size: 20px;
+  font-weight: 300;
+  color: #262626;
+  margin: 0;
+}
+
+.editBtn {
+  padding: 6px 16px;
+  background: #fff;
+  border: 1px solid #dbdbdb;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #262626;
+  transition: background 0.15s;
+}
+
+.editBtn:hover {
+  background: #f0f0f0;
+}
+
+.followBtn {
+  padding: 6px 20px;
+  background: #0095f6;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.followBtn:hover {
+  background: #1877f2;
+}
+
+.followBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.unfollowBtn {
+  padding: 6px 16px;
+  background: #fff;
+  border: 1px solid #dbdbdb;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #262626;
+  transition: background 0.15s;
+}
+
+.unfollowBtn:hover {
+  background: #f0f0f0;
+}
+
+.unfollowBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.messageBtn {
+  padding: 6px 16px;
+  background: #fff;
+  border: 1px solid #dbdbdb;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #262626;
+  transition: background 0.15s;
+}
+
+.messageBtn:hover {
+  background: #f0f0f0;
+}
+
+.stats {
+  display: flex;
+  gap: 32px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.statNum {
+  font-size: 17px;
+  font-weight: 700;
+  color: #262626;
+}
+
+.statLabel {
+  font-size: 13px;
+  color: #262626;
+}
+
+.bio {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #262626;
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+/* ── Edit form ── */
+.editForm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bioInput {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #dbdbdb;
+  border-radius: 6px;
+  font-size: 14px;
+  resize: none;
+  outline: none;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.bioInput:focus {
+  border-color: #a8a8a8;
+}
+
+.editActions {
+  display: flex;
+  gap: 8px;
+}
+
+.cancelBtn {
+  padding: 6px 14px;
+  background: #fff;
+  border: 1px solid #dbdbdb;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.saveBtn {
+  padding: 6px 14px;
+  background: #0095f6;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.saveBtn:disabled {
+  opacity: 0.6;
+}
+
+/* ── Divider ── */
+.divider {
+  border: none;
+  border-top: 1px solid #dbdbdb;
+  margin: 0 0 4px;
+}
+
+/* ── Post grid ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  padding: 4px 0;
+}
+
+.gridItem {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.gridImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: filter 0.2s;
+}
+
+.gridItem:hover .gridImage {
+  filter: brightness(0.75);
+}
+
+.gridOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.gridItem:hover .gridOverlay {
+  opacity: 1;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #737373;
+  padding: 40px 0;
+  font-size: 14px;
+}
